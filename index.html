@@ -88,4 +88,30 @@ for (let i = 0; i < 12; i++) {
   b.style.animationDuration = 8 + Math.random() * 10 + "s";
   document.body.appendChild(b);
 }
+</script><style>
+.butterfly {
+  position: fixed;
+  z-index: 99999;
+  pointer-events: none;
+  font-size: 24px;
+  filter: drop-shadow(0 0 8px #a855f7);
+  animation: butterflyFly linear infinite;
+}
+@keyframes butterflyFly {
+  0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  50% { transform: translate(45px, 50vh) rotate(25deg); }
+  100% { transform: translate(-30px, -20vh) rotate(-25deg); opacity: 0; }
+}
+</style>
+<script>
+for (let i = 0; i < 12; i++) {
+  const b = document.createElement("div");
+  b.className = "butterfly";
+  b.textContent = "🦋";
+  b.style.left = Math.random() * 100 + "vw";
+  b.style.animationDuration = (8 + Math.random() * 8) + "s";
+  b.style.animationDelay = (Math.random() * 12) + "s";
+  document.body.appendChild(b);
+}
 </script></body></html>
