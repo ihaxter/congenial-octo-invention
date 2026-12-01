@@ -77,4 +77,15 @@ const {data,error}=await client.from("bio_profile").select("config").eq("id",1).
 if(error){$("notice").textContent="Không tải được hồ sơ. Kiểm tra cấu hình Supabase.";console.error(error);render(fallback)}else render(data?.config||fallback)}
 function tick(){try{$("clock").textContent=new Intl.DateTimeFormat("vi-VN",{timeZone:window.__bioTimezone||"Asia/Ho_Chi_Minh",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date())}catch{$("clock").textContent=new Date().toLocaleTimeString()}}
 load();tick();setInterval(tick,1000);
+</script><script>
+const butterflies = ["🦋", "🦋", "✦"];
+for (let i = 0; i < 12; i++) {
+  const b = document.createElement("div");
+  b.className = "butterfly";
+  b.textContent = butterflies[i % butterflies.length];
+  b.style.left = Math.random() * 100 + "vw";
+  b.style.animationDelay = Math.random() * 12 + "s";
+  b.style.animationDuration = 8 + Math.random() * 10 + "s";
+  document.body.appendChild(b);
+}
 </script></body></html>
