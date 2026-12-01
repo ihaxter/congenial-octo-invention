@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080912"><title>Neon Bio</title>
+<style>
+:root{--a:#a855f7;--b:#22d3ee;--bg:#080912;--panel:rgba(15,17,31,.78);--txt:#f5f4ff;--muted:#a6a9bf}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 15% 15%,color-mix(in srgb,var(--a) 23%,transparent),transparent 38%),radial-gradient(ellipse at 90% 85%,color-mix(in srgb,var(--b) 17%,transparent),transparent 38%),var(--bg)}
+#wall{position:fixed;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:.22}
+.wrap{width:min(100% - 28px,510px);margin:38px auto}
+.card{border:1px solid #ffffff20;border-radius:25px;background:var(--panel);backdrop-filter:blur(20px);overflow:hidden;box-shadow:0 25px 90px #0009}
+.cover{height:175px;background:linear-gradient(130deg,#21153d,#0d3544);background-size:cover;background-position:center;position:relative}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090a14a8,transparent 75%)}
+.profile{text-align:center;padding:0 23px 25px}.avatar{width:110px;height:110px;object-fit:cover;border-radius:50%;margin-top:-57px;position:relative;z-index:1;border:4px solid #101222;box-shadow:0 0 0 2px var(--a),0 0 30px var(--a);background:#202338}
+h1{font-size:28px;margin:14px 0 4px;text-shadow:0 0 22px color-mix(in srgb,var(--a) 70%,transparent)}.tag{font-size:11px;letter-spacing:3px;color:var(--b);font-weight:800}.bio{font-size:14px;line-height:1.7;color:var(--muted);white-space:pre-wrap;margin:12px auto;max-width:400px}
+.meta{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:15px 0}.meta strong{color:var(--txt);font-weight:600}
+.links{display:grid;gap:10px;margin-top:20px}.link{display:flex;align-items:center;gap:12px;min-height:55px;padding:11px 14px;border-radius:15px;text-decoration:none;color:var(--txt);background:#ffffff09;border:1px solid #ffffff16;transition:.2s}.link:hover{transform:translateY(-2px);border-color:var(--a);box-shadow:0 0 20px color-mix(in srgb,var(--a) 18%,transparent)}.ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 24%,transparent)}.link b{font-size:14px}.link small{margin-left:auto;color:var(--muted);font-size:10px;letter-spacing:1px}
+.music{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;margin-top:18px;border-radius:16px;background:#ffffff0a;border:1px solid #ffffff18}.music img{width:48px;height:48px;object-fit:cover;border-radius:12px}.mtext{flex:1;min-width:0}.mtext b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtext small{color:var(--muted);font-size:11px}.music button{border:0;border-radius:50%;width:39px;height:39px;background:var(--a);color:white;font-size:16px;cursor:pointer;box-shadow:0 0 18px color-mix(in srgb,var(--a) 60%,transparent)}
+footer{text-align:center;color:#747991;font-size:11px;padding:16px}
+.pulse .avatar{animation:pulse 2.7s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--a) 13%,transparent),0 0 38px var(--a)}}.float .card{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}.glow h1{text-shadow:0 0 24px var(--a)}
+#notice{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-size:11px;color:#888da5}
+@media(max-width:420px){.wrap{margin:18px auto}.cover{height:145px}.avatar{width:98px;height:98px;margin-top:-51px}h1{font-size:25px}}
+</style></head>
+<body><div id="wall"></div><main class="wrap" id="root"><section class="card"><div class="cover" id="cover"></div><div class="profile" id="profile">
+<img class="avatar" id="avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377?auto=format&fit=crop&w=300&q=80" alt="Avatar">
+<div class="tag" id="tag">PERSONAL SPACE</div><h1 id="name">Your Name</h1><div class="bio" id="bio">Chào mừng đến với không gian cá nhân của mình ✦</div>
+<div class="meta"><span>📍 <strong id="location">Viet Nam</strong></span><span>🕒 <strong id="clock">--:--:--</strong></span></div>
+<div class="music" id="music" hidden><img id="musicArt" src="" alt="Music cover"><div class="mtext"><b id="musicTitle">My track</b><small id="musicStatus">Chạm để phát</small></div><button id="play" aria-label="Play">▶</button></div>
+<audio id="audio" preload="metadata"></audio><video id="video" preload="metadata" style="display:none"></video><nav class="links" id="links"></nav>
+</div></section><footer id="footer">Made with ♥ · My Bio</footer></main><div id="notice"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Điền URL và anon key trong admin.html và index.html sau khi tạo Supabase project. */
+const SUPABASE_URL="YOUR_SUPABASE_URL";
+const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
+const $=id=>document.getElementById(id);
+const fallback={name:"Your Name",tag:"PERSONAL SPACE",bio:"Chào mừng đến với không gian cá nhân của mình ✦",location:"Viet Nam",timezone:"Asia/Ho_Chi_Minh",accent:"#a855f7",accent2:"#22d3ee",effect:"pulse",avatar_url:"",cover_url:"",background_url:"",music_url:"",music_type:"audio/mpeg",music_title:"My favorite track",music_art_url:"",links:[{label:"Roblox",url:"",icon:"🎮"},{label:"Telegram",url:"",icon:"✈️"},{label:"TikTok",url:"",icon:"♪"},{label:"Discord",url:"",icon:"☁️"}],footer:"Made with ♥ · My Bio"};
+function safeUrl(v){try{let u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}}
+function render(d){
+d={...fallback,...(d||{})};document.documentElement.style.setProperty("--a",d.accent||fallback.accent);document.documentElement.style.setProperty("--b",d.accent2||fallback.accent2);
+$("name").textContent=d.name;$("tag").textContent=d.tag;$("bio").textContent=d.bio;$("location").textContent=d.location;$("footer").textContent=d.footer||fallback.footer;
+$("avatar").src=d.avatar_url||"https://images.unsplash.com/photo-1535713875002-d1d0cf377?auto=format&fit=crop&w=300&q=80";
+$("cover").style.backgroundImage=d.cover_url?`url("${d.cover_url}")`:"linear-gradient(130deg,#21153d,#0d3544)";
+$("wall").style.backgroundImage=d.background_url?`url("${d.background_url}")`:"";
+$("root").className="wrap "+(d.effect==="float"?"float":"");$("profile").classList.toggle("pulse",d.effect==="pulse");$("profile").classList.toggle("glow",d.effect==="glow");
+$("links").replaceChildren();(Array.isArray(d.links)?d.links:[]).forEach(item=>{const url=safeUrl(item.url);if(!url||!item.label)return;const a=document.createElement("a");a.className="link";a.href=url;a.target="_blank";a.rel="noopener noreferrer";const i=document.createElement("span");i.className="ico";i.textContent=item.icon||"↗";const b=document.createElement("b");b.textContent=item.label;const small=document.createElement("small");small.textContent="OPEN ↗";a.append(i,b,small);$("links").append(a)});
+$("music").hidden=!d.music_url;if(d.music_url){$("musicArt").src=d.music_art_url||"https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=160&q=80";$("musicTitle").textContent=d.music_title||"My track";const isVideo=(d.music_type||"").startsWith("video/");const media=isVideo?$("video"):$("audio");if(media.dataset.url!==d.music_url){$("audio").pause();$("video").pause();$("audio").removeAttribute("src");$("video").removeAttribute("src");media.src=d.music_url;media.dataset.url=d.music_url;media.load()}$("play").onclick=()=>{if(media.paused){media.play().then(()=>{$("play").textContent="Ⅱ";$("musicStatus").textContent="Đang phát"}).catch(()=>alert("Trình duyệt không phát được tệp này."))}else{media.pause();$("play").textContent="▶";$("musicStatus").textContent="Đã tạm dừng"}};media.onended=()=>{$("play").textContent="▶";$("musicStatus").textContent="Chạm để phát"}}
+window.__bioTimezone=d.timezone||"Asia/Ho_Chi_Minh";
+}
+async function load(){if(SUPABASE_URL.startsWith("YOUR_")){$("notice").textContent="Chưa kết nối Supabase — xem README để cấu hình";render(fallback);return}
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const {data,error}=await client.from("bio_profile").select("config").eq("id",1).maybeSingle();
+if(error){$("notice").textContent="Không tải được hồ sơ. Kiểm tra cấu hình Supabase.";console.error(error);render(fallback)}else render(data?.config||fallback)}
+function tick(){try{$("clock").textContent=new Intl.DateTimeFormat("vi-VN",{timeZone:window.__bioTimezone||"Asia/Ho_Chi_Minh",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date())}catch{$("clock").textContent=new Date().toLocaleTimeString()}}
+load();tick();setInterval(tick,1000);
+</script></body></html>
