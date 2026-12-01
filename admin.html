@@ -1,40 +1,808 @@
+
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a14"><title>Neon Bio Admin</title>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090414">
+<title>Ultra Purple Bio Studio</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#47247755,transparent 40%),#090a14;color:#f5f4ff;font-family:Inter,system-ui,sans-serif}.shell{width:min(100% - 28px,780px);margin:35px auto}.panel{background:#111425eF;border:1px solid #ffffff20;border-radius:20px;padding:22px;box-shadow:0 20px 70px #0008}.head{display:flex;align-items:center;justify-content:space-between;gap:12px}.head h1{font-size:22px;margin:0}.neon{color:#c084fc;text-shadow:0 0 16px #a855f7}.muted,.hint{color:#9da4bc;font-size:12px;line-height:1.55}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:12px;color:#b8bfd3}.field input,.field textarea,.field select{width:100%;padding:11px;border-radius:10px;border:1px solid #343b55;background:#1a2032;color:white;font:inherit;font-size:13px}.field textarea{min-height:72px;resize:vertical}.field input[type=color]{height:42px;padding:4px}.field input[type=file]{font-size:11px}.section{border-top:1px solid #ffffff18;margin-top:18px;padding-top:17px}.section h2{font-size:13px;letter-spacing:1.3px;text-transform:uppercase;color:#c4b5fd}.btn{border:0;border-radius:10px;padding:11px 15px;background:#9333ea;color:white;font-weight:750;cursor:pointer}.btn.secondary{background:#293149}.btn:disabled{opacity:.55;cursor:wait}.row{display:flex;gap:9px;flex-wrap:wrap}.hidden{display:none!important}.status{margin:12px 0;padding:10px;border-radius:10px;background:#ffffff0a;color:#a5f3fc;font-size:12px}.linkrow{display:grid;grid-template-columns:1fr 2fr 70px;gap:8px;margin:8px 0}.linkrow input{min-width:0;padding:9px;border-radius:9px;border:1px solid #343b55;background:#1a2032;color:white}.login{max-width:430px;margin:10vh auto}.topnote{margin:12px 0 18px}@media(max-width:560px){.grid{grid-template-columns:1fr}.shell{margin:16px auto}.panel{padding:16px}.linkrow{grid-template-columns:1fr 1fr}.linkrow input:last-of-type{grid-column:span 2}}
-</style></head><body><main class="shell">
-<section class="panel login" id="loginPanel"><div class="head"><h1>✦ <span class="neon">NEON BIO</span> ADMIN</h1></div><p class="muted topnote">Đăng nhập để quản lý profile Bio Link của bạn.</p>
-<div class="field"><label>Email quản trị</label><input id="email" type="email" autocomplete="username" placeholder="you@example.com"></div><div class="field"><label>Mật khẩu</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></div>
-<button class="btn" id="loginBtn">Đăng nhập</button><div class="status" id="loginStatus">Tài khoản được tạo trong Supabase Dashboard. Không có đăng ký công khai.</div></section>
-<section class="panel hidden" id="appPanel"><div class="head"><h1>✦ <span class="neon">BIO STUDIO</span></h1><button class="btn secondary" id="logoutBtn">Đăng xuất</button></div><p class="muted">Thay đổi ở đây sẽ cập nhật lên Bio công khai sau khi lưu.</p><div class="status" id="status">Đang tải dữ liệu...</div>
-<div class="section"><h2>Thông tin cá nhân</h2><div class="grid"><div class="field"><label>Tên hiển thị</label><input id="name"></div><div class="field"><label>Dòng trạng thái</label><input id="tag"></div><div class="field"><label>Địa chỉ / vị trí</label><input id="location"></div><div class="field"><label>Múi giờ</label><select id="timezone"><option value="Asia/Ho_Chi_Minh">Việt Nam (GMT+7)</option><option value="Asia/Tokyo">Tokyo</option><option value="Europe/London">London</option><option value="America/New_York">New York</option><option value="UTC">UTC</option></select></div></div><div class="field"><label>Giới thiệu</label><textarea id="bio"></textarea></div></div>
-<div class="section"><h2>Hình ảnh & nhạc</h2><div class="grid">
-<div class="field"><label>Avatar</label><input type="file" id="avatar" accept="image/*"></div><div class="field"><label>Ảnh bìa</label><input type="file" id="cover" accept="image/*"></div><div class="field"><label>Ảnh nền</label><input type="file" id="background" accept="image/*"></div><div class="field"><label>Ảnh logo nhạc</label><input type="file" id="musicArt" accept="image/*"></div>
-<div class="field"><label>Tệp nhạc / video (MP3 / MP4)</label><input type="file" id="music" accept=".mp3,.mp4,audio/mpeg,video/mp4"></div><div class="field"><label>Tên bài nhạc</label><input id="musicTitle"></div></div><p class="hint">Tệp được tải lên Supabase Storage, không lưu trong trình duyệt của người chỉnh sửa.</p></div>
-<div class="section"><h2>Giao diện Neon</h2><div class="grid"><div class="field"><label>Màu neon chính</label><input type="color" id="accent"></div><div class="field"><label>Màu neon phụ</label><input type="color" id="accent2"></div><div class="field"><label>Hiệu ứng profile</label><select id="effect"><option value="pulse">Avatar phát sáng</option><option value="float">Profile bay nhẹ</option><option value="glow">Tên phát sáng</option><option value="none">Không hiệu ứng</option></select></div><div class="field"><label>Footer</label><input id="footer"></div></div></div>
-<div class="section"><h2>Mạng xã hội / liên kết</h2><p class="hint">Thêm URL đầy đủ bắt đầu bằng https://. Có thể thêm nhiều liên kết.</p><div id="links"></div><button class="btn secondary" id="addLink">+ Thêm liên kết</button></div>
-<div class="row" style="margin-top:20px"><button class="btn" id="saveBtn">Lưu & cập nhật website</button><a class="btn secondary" href="./index.html" target="_blank" style="text-decoration:none">Xem Bio công khai ↗</a></div>
-</section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-/* Dùng cùng URL và anon key với index.html. Anon key được phép công khai; KHÔNG đặt service_role key ở đây. */
+:root{
+  --p:#a855f7;
+  --p2:#d8b4fe;
+  --bg:#090414;
+  --panel:#160d29;
+  --line:#ffffff20;
+  --muted:#aaa0bd;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  color:#fff;
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 0%,#7825c955,transparent 40%),
+    radial-gradient(ellipse at 100% 60%,#4010a044,transparent 45%),
+    var(--bg);
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:radial-gradient(#fff8 1px,transparent 1px);
+  background-size:42px 42px;
+  opacity:.15;
+}
+.shell{
+  width:min(100% - 22px,760px);
+  margin:15px auto;
+  position:relative;
+}
+.panel{
+  background:#160d29ed;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:17px;
+  box-shadow:0 18px 60px #0008,0 0 25px #9333ea18;
+  backdrop-filter:blur(18px);
+}
+.hidden{display:none!important}
+.head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+h1{font-size:19px;margin:0;letter-spacing:1px}
+.neon{
+  color:var(--p2);
+  text-shadow:0 0 15px #a855f7,0 0 30px #9333ea;
+}
+.muted,.hint{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.55;
+}
+.status{
+  font-size:11px;
+  padding:10px;
+  border-radius:10px;
+  background:#ffffff0a;
+  color:#d8b4fe;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+  border:1px solid #ffffff10;
+}
+.field{
+  display:grid;
+  gap:5px;
+  min-width:0;
+  margin:9px 0;
+}
+.field label{
+  font-size:11px;
+  color:#cfc3e8;
+}
+.field input,.field textarea,.field select{
+  width:100%;
+  min-width:0;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ffffff24;
+  background:#211536;
+  color:white;
+  font:inherit;
+  font-size:13px;
+  outline:none;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:#c084fc;
+  box-shadow:0 0 0 2px #a855f733;
+}
+.field input[type=color]{
+  height:39px;
+  padding:3px;
+}
+.field input[type=file]{font-size:10px}
+.field textarea{
+  resize:vertical;
+  min-height:65px;
+}
+.field select option{
+  background:#211536;
+  color:white;
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #d8b4fe55;
+  border-radius:10px;
+  padding:10px 13px;
+  background:linear-gradient(135deg,#9333ea,#6b21a8);
+  color:white;
+  font-size:12px;
+  font-weight:750;
+  cursor:pointer;
+  text-decoration:none;
+  transition:.2s;
+}
+.btn:active{transform:scale(.97)}
+.btn.secondary{
+  background:#ffffff0d;
+  border-color:#ffffff20;
+}
+.btn:disabled{
+  opacity:.5;
+  cursor:wait;
+}
+.row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.login{
+  max-width:420px;
+  margin:12vh auto;
+}
+.section{margin-top:14px}
+.section h2{
+  font-size:12px;
+  color:#d8b4fe;
+  letter-spacing:1px;
+  margin:0 0 12px;
+}
+.topnote{margin:9px 0 18px}
+.tabs{
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  padding:12px 0 9px;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  flex:0 0 auto;
+  white-space:nowrap;
+  border:1px solid #ffffff20;
+  background:#ffffff09;
+  color:#c9bddc;
+  border-radius:9px;
+  padding:10px 12px;
+  font-size:11px;
+}
+.tabs button.active{
+  background:linear-gradient(135deg,#9333ea,#6b21a8);
+  color:white;
+  border-color:#d8b4fe;
+  box-shadow:0 0 15px #9333ea55;
+}
+.tabpage{display:none}
+.tabpage.active{
+  display:block;
+  animation:appear .22s ease;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.linkrow{
+  display:grid;
+  grid-template-columns:1fr 1.5fr 48px;
+  gap:6px;
+  margin:8px 0;
+}
+.linkrow input{
+  min-width:0;
+  width:100%;
+  padding:9px;
+  border-radius:9px;
+  border:1px solid #ffffff22;
+  background:#211536;
+  color:white;
+  font-size:12px;
+}
+.linkrow button{padding:8px 6px}
+.progress{
+  height:5px;
+  width:100%;
+  background:#ffffff15;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:8px;
+}
+.progress div{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#9333ea,#e9d5ff);
+  transition:width .2s;
+}
+@media(max-width:480px){
+  .shell{margin:10px auto}
+  .panel{padding:13px;border-radius:16px}
+  .grid{gap:8px}
+  .field input,.field textarea,.field select{padding:9px}
+  .linkrow{grid-template-columns:1fr 1fr}
+  .linkrow button{grid-column:span 2}
+}
+</style>
+</head>
+
+<body>
+<main class="shell">
+
+<!-- LOGIN -->
+<section class="panel login" id="loginPanel">
+  <div class="head">
+    <h1>✦ <span class="neon">ULTRA PURPLE</span></h1>
+  </div>
+  <p class="muted topnote">BIO STUDIO · KHU VỰC QUẢN TRỊ</p>
+
+  <div class="field">
+    <label>Email quản trị</label>
+    <input id="email" type="email" autocomplete="username" placeholder="Email">
+  </div>
+
+  <div class="field">
+    <label>Mật khẩu</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Mật khẩu">
+  </div>
+
+  <button class="btn" id="loginBtn">ĐĂNG NHẬP →</button>
+  <div class="status" id="loginStatus">
+    Đăng nhập bằng tài khoản Supabase quản trị hiện tại.
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section class="panel hidden" id="appPanel">
+
+  <div class="head">
+    <h1>✦ <span class="neon">BIO STUDIO</span></h1>
+    <button class="btn secondary" id="logoutBtn">Đăng xuất</button>
+  </div>
+
+  <p class="muted">ULTRA PURPLE · PERSONAL CONTROL CENTER</p>
+
+  <div class="status" id="status">Đang tải dữ liệu...</div>
+  <div class="progress"><div id="progressBar"></div></div>
+
+  <!-- TABS -->
+  <nav class="tabs">
+    <button class="active" data-tab="profile">✦ Hồ sơ</button>
+    <button data-tab="media">▣ Hình ảnh</button>
+    <button data-tab="music">♫ Nhạc</button>
+    <button data-tab="design">✧ Giao diện</button>
+    <button data-tab="social">↗ Liên kết</button>
+  </nav>
+
+  <!-- PROFILE -->
+  <div class="tabpage active" id="tab-profile">
+    <div class="section">
+      <h2>THÔNG TIN CÁ NHÂN</h2>
+
+      <div class="grid">
+        <div class="field">
+          <label>Tên hiển thị</label>
+          <input id="name">
+        </div>
+
+        <div class="field">
+          <label>Dòng trạng thái</label>
+          <input id="tag">
+        </div>
+
+        <div class="field">
+          <label>Địa chỉ / vị trí</label>
+          <input id="location">
+        </div>
+
+        <div class="field">
+          <label>Múi giờ</label>
+          <select id="timezone">
+            <option value="Asia/Ho_Chi_Minh">Việt Nam GMT+7</option>
+            <option value="Asia/Tokyo">Tokyo</option>
+            <option value="Europe/London">London</option>
+            <option value="America/New_York">New York</option>
+            <option value="UTC">UTC</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Giới thiệu bản thân</label>
+        <textarea id="bio"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Footer</label>
+        <input id="footer">
+      </div>
+    </div>
+  </div>
+
+  <!-- MEDIA -->
+  <div class="tabpage" id="tab-media">
+    <div class="section">
+      <h2>HÌNH ẢNH PROFILE</h2>
+
+      <div class="grid">
+        <div class="field">
+          <label>Ảnh đại diện</label>
+          <input type="file" id="avatar" accept="image/*">
+        </div>
+
+        <div class="field">
+          <label>Ảnh bìa</label>
+          <input type="file" id="cover" accept="image/*">
+        </div>
+
+        <div class="field">
+          <label>Ảnh nền</label>
+          <input type="file" id="background" accept="image/*">
+        </div>
+
+        <div class="field">
+          <label>Ảnh logo nhạc</label>
+          <input type="file" id="musicArt" accept="image/*">
+        </div>
+      </div>
+
+      <p class="hint">Chọn ảnh từ ứng dụng Tệp hoặc thư viện ảnh trên iPhone.</p>
+    </div>
+  </div>
+
+  <!-- MUSIC -->
+  <div class="tabpage" id="tab-music">
+    <div class="section">
+      <h2>NHẠC PROFILE</h2>
+
+      <div class="field">
+        <label>Tệp nhạc / video</label>
+        <input type="file" id="music"
+          accept="audio/*,video/mp4,.mp3,.mp4,.m4a,.wav,.ogg,.aac">
+      </div>
+
+      <div class="field">
+        <label>Tên bài nhạc</label>
+        <input id="musicTitle" placeholder="Tên bài hát">
+      </div>
+
+      <p class="hint">
+        Hỗ trợ chọn MP3, MP4, M4A, WAV, OGG và AAC.
+        Giới hạn 49 MB mỗi tệp.
+      </p>
+    </div>
+  </div>
+
+  <!-- DESIGN -->
+  <div class="tabpage" id="tab-design">
+    <div class="section">
+      <h2>GIAO DIỆN NEON</h2>
+
+      <div class="grid">
+        <div class="field">
+          <label>Màu neon chính</label>
+          <input type="color" id="accent">
+        </div>
+
+        <div class="field">
+          <label>Màu neon phụ</label>
+          <input type="color" id="accent2">
+        </div>
+
+        <div class="field">
+          <label>Hiệu ứng profile</label>
+          <select id="effect">
+            <option value="pulse">Avatar phát sáng</option>
+            <option value="float">Profile bay nhẹ</option>
+            <option value="glow">Tên phát sáng</option>
+            <option value="none">Không hiệu ứng</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="tabpage" id="tab-social">
+    <div class="section">
+      <h2>MẠNG XÃ HỘI / LIÊN KẾT</h2>
+      <p class="hint">Nhập URL đầy đủ, ví dụ https://...</p>
+      <div id="links"></div>
+      <button class="btn secondary" id="addLink" type="button">+ Thêm liên kết</button>
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="row" style="margin-top:18px">
+    <button class="btn" id="saveBtn">LƯU & CẬP NHẬT ✦</button>
+    <a class="btn secondary" href="./index.html" target="_blank">Xem Bio ↗</a>
+  </div>
+
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+/* SUPABASE CONFIG - GIỮ NGUYÊN PROJECT */
 const SUPABASE_URL="https://mkdjyjclaewyeyslbeuz.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_GB3z1-G-z0fmwQ41Lsrkog_9OoLVEzH";
-const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const $=id=>document.getElementById(id);let config={};let session=null;
-const defaults={name:"Your Name",tag:"PERSONAL SPACE",bio:"Chào mừng đến với không gian cá nhân của mình ✦",location:"Viet Nam",timezone:"Asia/Ho_Chi_Minh",accent:"#a855f7",accent2:"#22d3ee",effect:"pulse",avatar_url:"",cover_url:"",background_url:"",music_url:"",music_type:"audio/mpeg",music_title:"My favorite track",music_art_url:"",links:[{label:"Roblox",url:"",icon:"🎮"},{label:"Telegram",url:"",icon:"✈️"},{label:"TikTok",url:"",icon:"♪"},{label:"Discord",url:"",icon:"☁️"}],footer:"Made with ♥ · My Bio"};
-const keys=Object.keys(defaults);
-function msg(t){$("status").textContent=t}
-function setFields(){keys.forEach(k=>{const id=k==="music_title"?"musicTitle":k;if($(id)&&!["links","avatar_url","cover_url","background_url","music_url","music_type","music_art_url"].includes(k))$(id).value=config[k]??defaults[k]});renderLinks()}
-function renderLinks(){const box=$("links");box.replaceChildren();(config.links||[]).forEach((l,i)=>{const row=document.createElement("div");row.className="linkrow";const label=document.createElement("input");label.placeholder="Tên (vd. Telegram)";label.value=l.label||"";const url=document.createElement("input");url.placeholder="https://...";url.value=l.url||"";const del=document.createElement("button");del.className="btn secondary";del.textContent="Xóa";del.onclick=()=>{config.links.splice(i,1);renderLinks()};label.oninput=()=>config.links[i].label=label.value;url.oninput=()=>config.links[i].url=url.value;row.append(label,url,del);box.append(row)})}
-function readFields(){["name","tag","bio","location","timezone","accent","accent2","effect","musicTitle","footer"].forEach(k=>{let id=k==="musicTitle"?"musicTitle":k;if($(id))config[k==="musicTitle"?"music_title":k]=$(id).value});}
-$("addLink").onclick=()=>{config.links.push({label:"Link mới",url:"",icon:"↗"});renderLinks()};
-async function upload(file,key){if(!file)return;const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");const path=`${key}/${crypto.randomUUID()}.${ext}`;msg("Đang tải "+file.name+"...");const {error}=await client.storage.from("bio-assets").upload(path,file,{upsert:false,contentType:file.type||undefined});if(error)throw error;const {data}=client.storage.from("bio-assets").getPublicUrl(path);config[key]=data.publicUrl}
-async function loadConfig(){const {data,error}=await client.from("bio_profile").select("config").eq("id",1).maybeSingle();if(error)throw error;config={...defaults,...(data?.config||{})};setFields()}
-async function checkSession(){const {data}=await client.auth.getSession();session=data.session;if(session){$("loginPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");await loadConfig();msg("Đã đăng nhập · Sẵn sàng chỉnh sửa")}else{$("loginPanel").classList.remove("hidden");$("appPanel").classList.add("hidden")}}
-$("loginBtn").onclick=async()=>{if(SUPABASE_URL.startsWith("YOUR_")){$("loginStatus").textContent="Bạn cần cấu hình Supabase URL và anon key trong admin.html trước.";return} $("loginBtn").disabled=true;$("loginStatus").textContent="Đang đăng nhập...";const {error}=await client.auth.signInWithPassword({email:$("email").value,password:$("password").value});$("loginBtn").disabled=false;if(error){$("loginStatus").textContent=error.message;return}try{await checkSession()}catch(e){$("loginStatus").textContent=e.message}};
-$("logoutBtn").onclick=async()=>{await client.auth.signOut();location.reload()};
-$("saveBtn").onclick=async()=>{const btn=$("saveBtn");btn.disabled=true;try{readFields();for(const [id,key] of [["avatar","avatar_url"],["cover","cover_url"],["background","background_url"],["musicArt","music_art_url"],["music","music_url"]]){const f=$(id).files[0];if(f){await upload(f,key);if(id==="music")config.music_type=f.type||"audio/mpeg"}}
-const {error}=await client.from("bio_profile").upsert({id:1,config,updated_at:new Date().toISOString()});if(error)throw error;msg("✓ Đã lưu thành công! Bio công khai đã được cập nhật.");["avatar","cover","background","musicArt","music"].forEach(id=>$(id).value="");
-}catch(e){msg("Lỗi: "+(e.message||String(e)))}finally{btn.disabled=false}};
-if(SUPABASE_URL.startsWith("YOUR_")){$("loginStatus").textContent="Cần thiết lập Supabase trước khi đăng nhập. Xem README.txt."}else{checkSession().catch(e=>{$("loginStatus").textContent=e.message})}
-</script></body></html>
+
+const client=window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const $=id=>document.getElementById(id);
+let config={};
+let session=null;
+
+const MAX_FILE_SIZE=49*1024*1024;
+
+const defaults={
+  name:"Your Name",
+  tag:"PERSONAL SPACE",
+  bio:"Chào mừng đến với không gian cá nhân của mình ✦",
+  location:"Viet Nam",
+  timezone:"Asia/Ho_Chi_Minh",
+  accent:"#a855f7",
+  accent2:"#22d3ee",
+  effect:"pulse",
+  avatar_url:"",
+  cover_url:"",
+  background_url:"",
+  music_url:"",
+  music_type:"audio/mpeg",
+  music_title:"My favorite track",
+  music_art_url:"",
+  links:[
+    {label:"Roblox",url:"",icon:"🎮"},
+    {label:"Telegram",url:"",icon:"✈️"},
+    {label:"TikTok",url:"",icon:"♪"},
+    {label:"Discord",url:"",icon:"☁️"}
+  ],
+  footer:"Made with ♥ · My Bio"
+};
+
+function msg(t){
+  $("status").textContent=t;
+}
+
+function progress(value){
+  $("progressBar").style.width=Math.max(0,Math.min(100,value))+"%";
+}
+
+/* TAB NAVIGATION */
+function showTab(name){
+  document.querySelectorAll(".tabpage").forEach(x=>{
+    x.classList.remove("active");
+  });
+
+  document.querySelectorAll(".tabs button").forEach(x=>{
+    x.classList.toggle("active",x.dataset.tab===name);
+  });
+
+  $("tab-"+name).classList.add("active");
+}
+
+document.querySelectorAll(".tabs button").forEach(b=>{
+  b.addEventListener("click",()=>showTab(b.dataset.tab));
+});
+
+/* LOAD FIELDS */
+function setFields(){
+  [
+    "name","tag","bio","location","timezone",
+    "accent","accent2","effect","footer"
+  ].forEach(k=>{
+    if($(k))$(k).value=config[k]??defaults[k];
+  });
+
+  $("musicTitle").value=config.music_title||"";
+  renderLinks();
+}
+
+/* SOCIAL LINKS */
+function renderLinks(){
+  const box=$("links");
+  box.replaceChildren();
+
+  (config.links||[]).forEach((l,i)=>{
+    const row=document.createElement("div");
+    row.className="linkrow";
+
+    const label=document.createElement("input");
+    label.placeholder="Tên liên kết";
+    label.value=l.label||"";
+
+    const url=document.createElement("input");
+    url.placeholder="https://...";
+    url.value=l.url||"";
+
+    const del=document.createElement("button");
+    del.className="btn secondary";
+    del.textContent="Xóa";
+    del.type="button";
+
+    del.onclick=()=>{
+      config.links.splice(i,1);
+      renderLinks();
+    };
+
+    label.oninput=()=>config.links[i].label=label.value;
+    url.oninput=()=>config.links[i].url=url.value;
+
+    row.append(label,url,del);
+    box.append(row);
+  });
+}
+
+$("addLink").onclick=()=>{
+  config.links=config.links||[];
+  config.links.push({
+    label:"Link mới",
+    url:"",
+    icon:"↗"
+  });
+  renderLinks();
+};
+
+/* READ FORM */
+function readFields(){
+  [
+    "name","tag","bio","location","timezone",
+    "accent","accent2","effect","footer"
+  ].forEach(k=>{
+    config[k]=$(k).value;
+  });
+
+  config.music_title=$("musicTitle").value;
+}
+
+/* FILE CONTENT TYPE */
+function getContentType(file){
+  if(file.type)return file.type;
+
+  const ext=file.name.split(".").pop().toLowerCase();
+
+  const types={
+    mp3:"audio/mpeg",
+    mp4:"video/mp4",
+    m4a:"audio/mp4",
+    wav:"audio/wav",
+    ogg:"audio/ogg",
+    aac:"audio/aac",
+    png:"image/png",
+    jpg:"image/jpeg",
+    jpeg:"image/jpeg",
+    webp:"image/webp",
+    gif:"image/gif"
+  };
+
+  return types[ext]||"application/octet-stream";
+}
+
+/* UPLOAD FILE */
+async function upload(file,key){
+  if(!file)return;
+
+  if(file.size>MAX_FILE_SIZE){
+    throw new Error(
+      file.name+" vượt quá giới hạn 49 MB."
+    );
+  }
+
+  if(file.size===0){
+    throw new Error(file.name+" là tệp rỗng.");
+  }
+
+  const ext=(file.name.split(".").pop()||"bin")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g,"");
+
+  const path=key+"/"+crypto.randomUUID()+"."+ext;
+
+  msg(
+    "Đang tải lên: "+file.name+
+    " ("+(file.size/1024/1024).toFixed(1)+" MB)"
+  );
+
+  progress(10);
+
+  const {error}=await client.storage
+    .from("bio-assets")
+    .upload(path,file,{
+      upsert:false,
+      contentType:getContentType(file),
+      cacheControl:"3600"
+    });
+
+  if(error){
+    if(error.message&&(
+      error.message.toLowerCase().includes("size")||
+      error.message.toLowerCase().includes("limit")
+    )){
+      throw new Error(
+        "Supabase Storage đang giới hạn dung lượng thấp hơn 49 MB. Hãy chỉnh giới hạn trong Storage Settings."
+      );
+    }
+    throw error;
+  }
+
+  progress(85);
+
+  const {data}=client.storage
+    .from("bio-assets")
+    .getPublicUrl(path);
+
+  if(!data?.publicUrl){
+    throw new Error("Không lấy được đường dẫn tệp vừa tải lên.");
+  }
+
+  config[key]=data.publicUrl;
+  progress(100);
+}
+
+/* LOAD CONFIG */
+async function loadConfig(){
+  const {data,error}=await client
+    .from("bio_profile")
+    .select("config")
+    .eq("id",1)
+    .maybeSingle();
+
+  if(error)throw error;
+
+  /* Giữ lại tất cả trường config cũ */
+  config={
+    ...defaults,
+    ...(data?.config||{})
+  };
+
+  config.links=config.links||defaults.links.map(x=>({...x}));
+
+  setFields();
+}
+
+/* AUTH SESSION */
+async function checkSession(){
+  const {data,error}=await client.auth.getSession();
+
+  if(error)throw error;
+
+  session=data.session;
+
+  if(session){
+    $("loginPanel").classList.add("hidden");
+    $("appPanel").classList.remove("hidden");
+
+    await loadConfig();
+
+    msg("✓ Đã đăng nhập · Sẵn sàng chỉnh sửa");
+  }else{
+    $("loginPanel").classList.remove("hidden");
+    $("appPanel").classList.add("hidden");
+  }
+}
+
+/* LOGIN */
+$("loginBtn").onclick=async()=>{
+  const btn=$("loginBtn");
+  btn.disabled=true;
+  $("loginStatus").textContent="Đang đăng nhập...";
+
+  try{
+    const {error}=await client.auth.signInWithPassword({
+      email:$("email").value.trim(),
+      password:$("password").value
+    });
+
+    if(error)throw error;
+
+    await checkSession();
+
+  }catch(e){
+    $("loginStatus").textContent="Lỗi đăng nhập: "+e.message;
+  }finally{
+    btn.disabled=false;
+  }
+};
+
+/* LOGOUT */
+$("logoutBtn").onclick=async()=>{
+  const {error}=await client.auth.signOut();
+
+  if(error){
+    msg("Lỗi đăng xuất: "+error.message);
+    return;
+  }
+
+  location.reload();
+};
+
+/* SAVE */
+$("saveBtn").onclick=async()=>{
+  const btn=$("saveBtn");
+  btn.disabled=true;
+  progress(0);
+
+  try{
+    readFields();
+
+    const uploads=[
+      ["avatar","avatar_url"],
+      ["cover","cover_url"],
+      ["background","background_url"],
+      ["musicArt","music_art_url"],
+      ["music","music_url"]
+    ];
+
+    let selected=uploads.filter(([id])=>{
+      return $(id).files&&$(id).files[0];
+    });
+
+    for(let i=0;i<selected.length;i++){
+      const [id,key]=selected[i];
+      const file=$(id).files[0];
+
+      await upload(file,key);
+
+      if(id==="music"){
+        config.music_type=getContentType(file);
+      }
+
+      progress(
+        Math.round(((i+1)/selected.length)*90)
+      );
+    }
+
+    msg("Đang lưu dữ liệu hồ sơ...");
+
+    const {error}=await client
+      .from("bio_profile")
+      .upsert({
+        id:1,
+        config,
+        updated_at:new Date().toISOString()
+      });
+
+    if(error)throw error;
+
+    [
+      "avatar","cover","background",
+      "musicArt","music"
+    ].forEach(id=>{
+      $(id).value="";
+    });
+
+    progress(100);
+
+    msg("✓ LƯU THÀNH CÔNG! Bio công khai đã được cập nhật.");
+
+  }catch(e){
+    msg("LỖI: "+(e.message||String(e)));
+    progress(0);
+  }finally{
+    btn.disabled=false;
+  }
+};
+
+/* INITIALIZE */
+checkSession().catch(e=>{
+  $("loginStatus").textContent="Lỗi kết nối: "+e.message;
+});
+</script>
+</body>
+</html>
